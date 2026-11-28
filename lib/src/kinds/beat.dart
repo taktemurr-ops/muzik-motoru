@@ -351,7 +351,17 @@ class _BeatViewState extends State<_BeatView> with SingleTickerProviderStateMixi
       }
       if (noteMs(n) > t + win.good) break;
     }
-    if (best < 0 || be > win.good) return;
+    if (best < 0) return;
+    if (be > win.good) {
+      // Çok erken/geç vuruş (Taiko ve osu!'daki "kötü" penceresi): en yakın
+      // nota kaçmış sayılır. Yoksa iki yana durmadan basarak her şarkı
+      // kazanılıyordu (boş vuruşun cezası yoktu).
+      if (!practice && be <= earlyMissMs(win)) {
+        state[best] = 1;
+        _miss(p.notes[best].side == 2 ? 2 : side);
+      }
+      return;
+    }
     final n = p.notes[best];
     if (n.side == 2) {
       bothMask[best] |= 1 << side;

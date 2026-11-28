@@ -71,6 +71,10 @@ class JudgeWindow {
   }
 }
 
+/// "Kötü" pencere: [JudgeWindow.good] ile bunun arasındaki vuruş en yakın
+/// notayı kaçırır (rastgele basmayı cezalandırır).
+double earlyMissMs(JudgeWindow w) => w.good * 2;
+
 double judgeWeight(Judge j) => switch (j) {
       Judge.perfect => 1.0,
       Judge.great => 0.85,
