@@ -365,8 +365,9 @@ class _BeatMakerViewState extends State<BeatMakerView> {
         child: LayoutBuilder(builder: (context, box) {
           const label = 86.0;
           final cw = math.max(14.0, math.min(44.0, (box.maxWidth - label - 20) / kBeatSteps));
-          final ch = math.max(28.0, math.min(52.0, (box.maxHeight - 12) / kBeatTracks.length));
+          final ch = math.max(26.0, math.min(52.0, (box.maxHeight - 20) / kBeatTracks.length));
           return SingleChildScrollView(
+            child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Directionality(
               // Zaman soldan sağa akar (RTL dillerde de).
@@ -411,7 +412,7 @@ class _BeatMakerViewState extends State<BeatMakerView> {
                 ]),
               ),
             ),
-          );
+          ));
         }),
       ),
       if (note.isNotEmpty)
@@ -454,7 +455,7 @@ class _BeatMakerViewState extends State<BeatMakerView> {
                 icon: const Icon(Icons.delete_sweep, color: Colors.white),
               ),
             ] else
-              StudioButton.hot(label: bk(lang, 'bk_check'), icon: Icons.check, onPressed: _check),
+              StudioButton.hot(key: const ValueKey('check'), label: bk(lang, 'bk_check'), icon: Icons.check, onPressed: _check),
           ]),
         ),
       ),

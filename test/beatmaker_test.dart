@@ -99,7 +99,7 @@ void main() {
         await tester.ensureVisible(find.byKey(ValueKey('c${wrong.$1}-${wrong.$2}')));
         await tester.tap(find.byKey(ValueKey('c${wrong.$1}-${wrong.$2}')));
         await tester.pump();
-        await tester.tap(find.byIcon(Icons.check));
+        await tester.tap(find.byKey(const ValueKey('check')));
         await tester.pump();
         expect(out, isEmpty);
         await tester.tap(find.byKey(ValueKey('c${wrong.$1}-${wrong.$2}')));
@@ -113,7 +113,7 @@ void main() {
           }
         }
         await tester.pump();
-        await tester.tap(find.byIcon(Icons.check));
+        await tester.tap(find.byKey(const ValueKey('check')));
         await tester.pump(const Duration(seconds: 1));
         expect(tester.takeException(), isNull);
         expect(out.single.won, isTrue);
@@ -132,7 +132,7 @@ void main() {
     final gl = rules.build(LevelPlanner(gameId: rules.gameId, optionalMechanics: const []).spec(3));
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: MuzikStage(ctx: _ctx(gl, 'tr', []), rules: rules))));
     await tester.pump();
-    await tester.tap(find.byIcon(Icons.tune));
+    await tester.tap(find.text(kBeatTexts['bk_free']!.first));
     await tester.pump();
     await tester.tap(find.byIcon(Icons.casino));
     await tester.pump();
