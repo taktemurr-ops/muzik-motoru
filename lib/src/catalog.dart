@@ -1,4 +1,5 @@
 import 'core.dart';
+import 'kinds/beatmaker.dart';
 import 'kinds/akort.dart';
 import 'kinds/beat.dart';
 import 'kinds/daily.dart';
@@ -33,6 +34,7 @@ const Map<String, MuzikKind> kMuzikKinds = {
   'usul-tala': UsulKind(),
   'kalimba-gamelan': KalimbaKind(),
   'melodi-bulmacasi': MelPuzKind(),
+  'beat-yapici': BeatMakerKind(),
 };
 
 MuzikRules muzikRulesFor(String gameId, String kind) => muzikRules(gameId, kMuzikKinds[kind]!);
