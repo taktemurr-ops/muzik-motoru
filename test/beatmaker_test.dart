@@ -149,6 +149,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.content_paste));
     await tester.pump();
     expect(find.text(kBeatTexts['bk_bad']!.first), findsOneWidget);
-    expect(code.length, 'BY1-100-d-'.length + 32);
+    // Rastgele ritimde tempo iki ya da üç basamaklı olabilir.
+    expect(code, matches(RegExp(r'^BY1-\d{2,3}-[sd]-[0-9a-f]{32}$')));
   });
 }
