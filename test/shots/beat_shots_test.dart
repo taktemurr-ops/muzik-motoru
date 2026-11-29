@@ -120,15 +120,23 @@ void main() {
           await t.pump(const Duration(milliseconds: 300));
           final tag = 'beat-yapici_${lang}_L${lv}_${dev.$1}';
           await _snap(t, '${tag}_0acilis');
-          var k = 0;
+          // Hedefin açık olmayan vuruşlarından birini eksik bırak, bir de
+          // yanlış hücre ekle: kontrol her bölümde kısmi eşleşme gösterir
+          // (hepsi girilirse bölüm kazanılır ve ekran baştan kurulur).
+          final todo = <(int, int)>[];
+          (int, int)? wrong;
           for (var i = 0; i < kBeatTracks.length; i++) {
             for (var s = 0; s < kBeatSteps; s++) {
-              if (tg.target.on(i, s) && !tg.given.on(i, s) && k++ % 2 == 0) {
-                final f = find.byKey(ValueKey('c$i-$s'));
-                await t.ensureVisible(f);
-                await t.tap(f);
-              }
+              if (tg.target.on(i, s) && !tg.given.on(i, s)) todo.add((i, s));
+              if (!tg.target.on(i, s) && wrong == null && s > 0) wrong = (i, s);
             }
+          }
+          if (todo.isNotEmpty) todo.removeLast();
+          for (final c in [...todo, if (wrong != null) wrong]) {
+            final f = find.byKey(ValueKey('c${c.$1}-${c.$2}'));
+            await t.ensureVisible(f);
+            await t.tap(f);
+            await t.pump();
           }
           await t.pump();
           await t.tap(find.byKey(const ValueKey('check')));
