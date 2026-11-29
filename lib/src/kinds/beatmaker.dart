@@ -328,8 +328,10 @@ class _BeatMakerViewState extends State<BeatMakerView> {
     return Column(children: [
       MBar(
         play: widget.play,
-        left: free ? bk(lang, 'bk_free') : bk(lang, 'bk_goal'),
-        status: '${bk(lang, 'bk_tempo')} ${g.bpm}',
+        // Sol alan kısa kalır (araç düğmeleriyle aynı satırda); uzun metin
+        // ölçeklenen durum alanında.
+        left: '♩${g.bpm}',
+        status: free ? bk(lang, 'bk_free') : bk(lang, 'bk_goal'),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
