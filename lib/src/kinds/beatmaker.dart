@@ -344,7 +344,10 @@ class _BeatMakerViewState extends State<BeatMakerView> {
             selected: {free},
             onSelectionChanged: (v) {
               _stop();
-              setState(() => free = v.first);
+              setState(() {
+                free = v.first;
+                note = '';
+              });
             },
           ),
           if (!free)
